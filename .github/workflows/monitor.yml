@@ -1,0 +1,99 @@
+name: Monitor
+
+on:
+  schedule:
+    # GitHub no garantiza la hora: puede retrasar o saltarse ejecuciones. Los
+    # minutos poco usados (no en punto) se retrasan menos.
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+# Las ejecuciones van en fila: nunca dos a la vez sobre el mismo estado.
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm test
+        if: github.event_name == 'push'
+
+      # Convierte X y TikTok en RSS. Corre aislado, sin acceso a los
+      # secretos. Si no arranca, la pasada sigue sin redes sociales.
+      - name: Arrancar RSSHub
+        continue-on-error: true
+        run: |
+          docker run -d --name rsshub -p 127.0.0.1:1200:1200 -e NODE_ENV=production -e CACHE_TYPE=memory -e REQUEST_RETRY=1 -e REQUEST_TIMEOUT=15000 diygod/rsshub:latest
+          for i in $(seq 1 30); do
+            curl -fs http://127.0.0.1:1200/healthz > /dev/null && exit 0
+            sleep 2
+          done
+          docker logs --tail 30 rsshub
+          exit 1
+
+      - name: Traer el estado (rama datos)
+        run: |
+          mkdir -p datos
+          if git ls-remote --exit-code --heads origin datos > /dev/null; then
+            git fetch --depth=1 origin datos
+            git archive FETCH_HEAD | tar -x -C datos
+          fi
+
+      - name: Revisar fuentes, enviar a Telegram y generar la web
+        run: node scripts/ciclo.js
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CANAL: ${{ vars.TELEGRAM_CANAL }}
+          TELEGRAM_REDES: ${{ vars.TELEGRAM_REDES }}
+          RSSHUB_URL: http://127.0.0.1:1200
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          X_LIMITE_MENSUAL: ${{ vars.X_LIMITE_MENSUAL }}
+          PUENTE_X: ${{ vars.PUENTE_X }}
+          # Facebook rechaza las consultas desde los servidores de GitHub.
+          PUENTE_FACEBOOK: ${{ vars.PUENTE_FACEBOOK || 'no' }}
+          PUENTE_TIKTOK: ${{ vars.PUENTE_TIKTOK }}
+          URL_PUBLICA: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+
+      - name: Guardar el estado (rama datos, un solo commit)
+        run: |
+          cd datos
+          git init -q -b datos
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Estado $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" datos
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  # Aparte del monitor: si Pages está desactivado, falla solo este paso.
+  publicar:
+    needs: monitor
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
