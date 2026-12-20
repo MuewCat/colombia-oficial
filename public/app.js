@@ -441,7 +441,10 @@ document.addEventListener('click', (ev) => {
   const t = ev.target.closest('button, a');
   if (!t) return;
   if (t.dataset.vista) return vista(t.dataset.vista);
-  if (t.dataset.entidad !== undefined && t.tagName === 'BUTTON') return filtrarEntidad(t.dataset.entidad);
+  if (t.dataset.entidad !== undefined && t.tagName === 'BUTTON') {
+    $('.incluidas').open = false;
+    return filtrarEntidad(t.dataset.entidad);
+  }
   if (t.dataset.categoria !== undefined) {
     estado.categoria = estado.categoria === t.dataset.categoria ? '' : t.dataset.categoria;
     t.classList.contains('chip') && t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
