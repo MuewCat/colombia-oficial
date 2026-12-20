@@ -140,6 +140,15 @@ img { display: block; max-width: 100%; }
 .intro { margin-bottom: 24px; }
 .intro h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.025em; font-weight: 650; text-wrap: balance; max-width: 22ch; }
 .intro p { color: var(--tinta-2); margin-top: 8px; max-width: 60ch; text-wrap: pretty; }
+.incluidas { margin-top: 14px; }
+.incluidas summary { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; color: var(--acento); font-size: 14px; font-weight: 500; cursor: pointer; list-style: none; }
+.incluidas summary::-webkit-details-marker { display: none; }
+.incluidas[open] summary .ph-caret-down { transform: rotate(180deg); }
+.incluidas > div { display: grid; gap: 14px; margin-top: 10px; padding: 16px; border: 1px solid var(--linea); border-radius: var(--r-contenedor); background: var(--superficie); }
+.incluidas h2 { font-size: 13px; font-weight: 600; color: var(--tinta-3); }
+.incluidas section p { display: flex; flex-wrap: wrap; gap: 6px; max-width: none; margin-top: 6px; }
+.incluidas section button { border: 0; border-radius: 999px; padding: 5px 11px; background: var(--chip); color: var(--tinta); font-size: 13.5px; text-align: left; }
+.incluidas section button:hover { color: var(--acento); }
 
 /* Rieles laterales */
 .riel { position: sticky; top: 96px; max-height: calc(100dvh - 120px); overflow: auto; scrollbar-width: thin; }

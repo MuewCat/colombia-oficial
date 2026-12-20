@@ -275,7 +275,19 @@ function pintarResumen() {
 
   const nombres = disponibles.filter((r) => r !== 'web').map((r) => meta.redes[r].nombre);
   const redes = new Intl.ListFormat('es', { type: 'conjunction' }).format(['páginas oficiales', ...nombres]);
-  $('#intro-sub').textContent = `${meta.entidades.length} entidades nacionales: ${redes}. Sin trámites internos ni mensajes repetidos.`;
+  $('#intro-sub').textContent = `Presidencia, ministerios, Congreso, altas cortes, DANE, DIAN, Fuerza Pública y más: ${meta.entidades.length} entidades nacionales, desde sus ${redes}.`;
+  pintarIncluidas();
+}
+
+/** Lista de entidades de la portada: al pulsar una se ven solo sus noticias. */
+function pintarIncluidas() {
+  $('#incluidas-titulo').textContent = `Ver las ${meta.entidades.length} entidades que aparecen`;
+  $('#incluidas').innerHTML = meta.categorias
+    .map((c) => {
+      const ents = meta.entidades.filter((e) => e.categoriaId === c.id);
+      return `<section><h2>${esc(c.nombre)}</h2><p>${ents.map((e) => `<button type="button" data-entidad="${esc(e.id)}">${esc(e.nombre)}</button>`).join('')}</p></section>`;
+    })
+    .join('');
 }
 
 function pintarEstado() {

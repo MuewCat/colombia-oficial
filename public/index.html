@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Colombia Oficial</title>
-<meta name="description" content="Todo lo que publican las entidades del Estado colombiano en sus canales oficiales, en un solo lugar.">
+<meta name="description" content="Noticias de las principales entidades del Estado colombiano, tomadas de sus canales oficiales.">
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0c0f" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Colombia Oficial">
-<meta property="og:description" content="Todo lo que publican las entidades del Estado colombiano, en un solo lugar.">
+<meta property="og:description" content="Noticias de las principales entidades del Estado colombiano, en un solo lugar.">
 <link rel="alternate" type="application/rss+xml" title="Colombia Oficial" href="feed.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3CclipPath id='c'%3E%3Crect width='16' height='16' rx='4'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='16' height='8' fill='%23F2C30F'/%3E%3Crect y='8' width='16' height='4' fill='%231F47B8'/%3E%3Crect y='12' width='16' height='4' fill='%23C8202F'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="fuentes-tipograficas/geist.woff2" as="font" type="font/woff2" crossorigin>
@@ -49,8 +49,12 @@
 
     <div class="columna">
       <div class="intro">
-        <h1>Todo lo que publica el Estado colombiano, en un solo lugar.</h1>
+        <h1>Noticias del Estado colombiano</h1>
         <p id="intro-sub">Páginas oficiales y redes sociales de las entidades nacionales.</p>
+        <details class="incluidas">
+          <summary><i class="ph ph-buildings" aria-hidden="true"></i><span id="incluidas-titulo">Qué entidades aparecen</span><i class="ph ph-caret-down" aria-hidden="true"></i></summary>
+          <div id="incluidas"></div>
+        </details>
       </div>
 
       <div class="chips" id="chips" role="group" aria-label="Categorías"></div>

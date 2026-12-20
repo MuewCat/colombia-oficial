@@ -45,7 +45,7 @@ export function rutaPermitida(entidad, red, url) {
 
 /**
  * Convierte fuentes.json en la lista de feeds a consultar.
- * tipo: 'rss' (URL directa o RSSHub), 'telegram' (scraping de t.me/s), 'x-api' (API oficial de X).
+ * tipo: 'rss' (URL directa o RSSHub), 'pagina' (listado de noticias sin RSS), 'telegram' (scraping de t.me/s), 'x-api' (API oficial de X).
  */
 export function construirFeeds() {
   const feeds = [];
@@ -55,6 +55,10 @@ export function construirFeeds() {
   for (const ent of entidades) {
     const c = ent.cuentas || {};
     for (const url of ent.rss || []) add(ent, 'web', 'rss', url, url);
+    for (const p of ent.paginas || []) {
+      add(ent, 'web', 'pagina', p.url, p.url);
+      Object.assign(feeds.at(-1), { enlaces: p.enlaces, zona: p.zona });
+    }
     if (c.youtube?.channelId)
       add(ent, 'youtube', 'rss', c.youtube.channelId, `https://www.youtube.com/feeds/videos.xml?channel_id=${c.youtube.channelId}`);
     if (c.telegram) add(ent, 'telegram', 'telegram', c.telegram, `https://t.me/s/${c.telegram}`);

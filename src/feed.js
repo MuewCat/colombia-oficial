@@ -14,6 +14,13 @@ const txt = (v) => {
   return v['#text'] != null ? String(v['#text']) : '';
 };
 
+const CON_NOMBRE = {
+  aacute: 'á', eacute: 'é', iacute: 'í', oacute: 'ó', uacute: 'ú', ntilde: 'ñ', uuml: 'ü',
+  Aacute: 'Á', Eacute: 'É', Iacute: 'Í', Oacute: 'Ó', Uacute: 'Ú', Ntilde: 'Ñ', Uuml: 'Ü',
+  iquest: '¿', iexcl: '¡', laquo: '«', raquo: '»', ldquo: '“', rdquo: '”', lsquo: '‘', rsquo: '’',
+  ndash: '–', mdash: '—', hellip: '…', bull: '•', deg: '°', ordm: 'º', ordf: 'ª',
+};
+
 export function stripHtml(html = '') {
   return String(html)
     .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, '')
@@ -26,6 +33,7 @@ export function stripHtml(html = '') {
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&#039;|&apos;/g, "'")
+    .replace(/&(\w+);/g, (todo, n) => CON_NOMBRE[n] || todo)
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/[ \t]+/g, ' ')
     .replace(/\n\s*\n+/g, '\n')

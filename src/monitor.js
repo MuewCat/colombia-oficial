@@ -68,7 +68,8 @@ export async function ciclo(todos, almacen) {
       }
       const silencioso = primeraVez || viejo || limpia.tipo !== 'noticia';
       const agregado = almacen.agregar({
-        id: idDe(feed.clave, it.guid),
+        // Una noticia puede estar en dos listados de la misma entidad.
+        id: idDe(feed.tipo === 'pagina' ? feed.entidad : feed.clave, it.guid),
         entidad: feed.entidad,
         red: feed.red,
         ...limpia,
