@@ -18,12 +18,13 @@ async function rsshubDisponible() {
 
 /**
  * ¿Toca consultar este feed ahora? Las redes sociales se espacian, y las
- * fuentes que fallan seguido se reintentan cada vez menos (máximo 12 h).
+ * fuentes que fallan seguido se reintentan cada vez menos: máximo 12 h, o 1 h
+ * en las redes, donde los bloqueos suelen ser pasajeros.
  */
 export function tocaLeer(feed, st, ahora = Date.now()) {
   if (!st?.ultimoIntento) return true;
-  const base = feed.puente ? config.puenteCadaMin : 0;
-  const castigo = st.errores > 3 ? Math.min(30 * 2 ** (st.errores - 4), 720) : 0;
+  const base = feed.puente && !st.errores ? config.puenteCadaMin : 0;
+  const castigo = st.errores > 3 ? Math.min(30 * 2 ** (st.errores - 4), feed.puente ? 60 : 720) : 0;
   return ahora - Date.parse(st.ultimoIntento) >= Math.max(base, castigo) * 60_000;
 }
 

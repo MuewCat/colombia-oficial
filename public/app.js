@@ -286,6 +286,12 @@ function pintarEstado() {
   el.title = new Date(meta.generado).toLocaleString('es-CO', { timeZone: ZONA });
   el.classList.toggle('atrasado', min > 12 * 60);
 
+  const caidas = meta.caidas || [];
+  $('#caidas').hidden = !caidas.length;
+  $('#caidas').textContent = caidas
+    .map((c) => `${meta.redes[c.red]?.nombre || c.red} no está permitiendo leer sus publicaciones ahora${c.ultimoOk ? ` (última lectura ${haceCuanto(c.ultimoOk)})` : ''}.`)
+    .join(' ') + ' Puede haber publicaciones más recientes allí.';
+
   if (meta.telegram) {
     const a = $('#cta-telegram');
     a.href = `https://t.me/${meta.telegram.replace(/^@/, '')}`;

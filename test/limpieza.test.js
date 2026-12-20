@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { clasificar, limpiarTitulo, limpiarTexto, partirPost, preparar } from '../src/limpieza.js';
 import { temasDe } from '../src/temas.js';
 import { agrupar } from '../src/agrupar.js';
-import { rutaPermitida } from '../src/fuentes.js';
+import { redesCaidas, rutaPermitida } from '../src/fuentes.js';
 import { tocaLeer } from '../src/monitor.js';
 
 test('las notificaciones a particulares no se publican', () => {
@@ -25,6 +25,8 @@ test('espacia las redes y las fuentes que fallan', () => {
   assert.equal(tocaLeer({ puente: true }, undefined, ahora), true);
   assert.equal(tocaLeer({ puente: true }, hace(20), ahora), false);
   assert.equal(tocaLeer({ puente: true }, hace(60), ahora), true);
+  assert.equal(tocaLeer({ puente: true }, { ...hace(3), errores: 1 }, ahora), true);
+  assert.equal(tocaLeer({ puente: true }, { ...hace(61), errores: 300 }, ahora), true);
   assert.equal(tocaLeer({ puente: false }, hace(5), ahora), true);
   assert.equal(tocaLeer({ puente: false }, { ...hace(300), errores: 300 }, ahora), false);
   assert.equal(tocaLeer({ puente: false }, { ...hace(721), errores: 300 }, ahora), true);
@@ -75,4 +77,11 @@ test('agrupa el mismo mensaje en varias redes', () => {
   assert.equal(r.length, 3);
   assert.equal(r[0].id, '2');
   assert.deepEqual(r[0].tambien, [{ red: 'facebook', url: 'f' }]);
+});
+test('detecta una red caída y no confunde fallos sueltos', () => {
+  const feeds = ['x', 'tiktok'].flatMap((red) => Array.from({ length: 10 }, (_, i) => ({ red, clave: red + i })));
+  const t = '2026-12-19T12:00:00Z';
+  const st = Object.fromEntries(feeds.map((f, i) => [f.clave, { ultimoIntento: t, ultimoOk: t, errores: f.red === 'x' || i === 12 ? 1 : 0 }]));
+  assert.deepEqual(redesCaidas(feeds, st), [{ red: 'x', ultimoOk: t }]);
+  assert.deepEqual(redesCaidas(feeds, {}), []);
 });

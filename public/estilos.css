@@ -208,6 +208,7 @@ img { display: block; max-width: 100%; }
 .solo-movil { display: none; }
 
 /* Selector de fuentes (selección múltiple) */
+.caidas { margin-bottom: 14px; padding: 10px 14px; border: 1px solid var(--linea-fuerte); border-radius: var(--r-pequeno); font-size: 13.5px; color: var(--tinta-2); }
 .temas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .opcion-docs { flex: none; border-style: dashed; }
 .tambien { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 6px; font-size: 13px; color: var(--tinta-3); }

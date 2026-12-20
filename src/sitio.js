@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { config, ROOT } from './config.js';
 import { agrupar } from './agrupar.js';
 import { temas, temasDe } from './temas.js';
-import { REDES, categorias, entidadPorId, fuentesPublicas } from './fuentes.js';
+import { REDES, categorias, entidadPorId, fuentesPublicas, redesCaidas } from './fuentes.js';
 
 const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -57,6 +57,7 @@ export function construirSitio(feeds, almacen) {
     redes: REDES,
     categorias,
     temas,
+    caidas: redesCaidas(feeds, almacen.estado.feeds),
     entidades: fuentesPublicas(feeds, almacen.estado.feeds),
     stats: {
       total: pubs.length,

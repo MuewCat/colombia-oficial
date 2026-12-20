@@ -6,6 +6,11 @@ on:
     # minutos poco usados (no en punto) se retrasan menos.
     - cron: '7,37 * * * *'
   workflow_dispatch:
+    inputs:
+      reintento:
+        description: Repetición automática tras el bloqueo de una red
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -20,6 +25,8 @@ jobs:
   monitor:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      reintentar: ${{ steps.ciclo.outputs.reintentar }}
     permissions:
       contents: write
     steps:
@@ -57,6 +64,7 @@ jobs:
           fi
 
       - name: Revisar fuentes, enviar a Telegram y generar la web
+        id: ciclo
         run: node scripts/ciclo.js
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -97,3 +105,15 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+
+  # Si una red bloqueó esta máquina, se repite una sola vez en otra.
+  reintentar:
+    needs: monitor
+    if: needs.monitor.outputs.reintentar == 'true' && !inputs.reintento
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run monitor.yml -R "$GITHUB_REPOSITORY" -f reintento=true
+        env:
+          GH_TOKEN: ${{ github.token }}

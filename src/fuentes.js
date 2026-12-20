@@ -70,6 +70,22 @@ export function construirFeeds() {
   return feeds;
 }
 
+/** Redes que ahora mismo no se pueden leer: fallan casi todas sus cuentas. */
+export function redesCaidas(feeds, estadoFeeds) {
+  const r = {};
+  for (const f of feeds) {
+    const st = estadoFeeds[f.clave];
+    if (!st?.ultimoIntento) continue;
+    const c = (r[f.red] ||= { total: 0, error: 0, ultimoOk: '' });
+    c.total++;
+    if (st.errores) c.error++;
+    if ((st.ultimoOk || '') > c.ultimoOk) c.ultimoOk = st.ultimoOk;
+  }
+  return Object.entries(r)
+    .filter(([, c]) => c.total >= 5 && c.error / c.total >= 0.8)
+    .map(([red, c]) => ({ red, ultimoOk: c.ultimoOk || null }));
+}
+
 /** Lista pública de entidades con enlaces a sus perfiles y si cada red está monitoreada. */
 export function fuentesPublicas(feeds, estadoFeeds) {
   const monitoreadas = new Map();
