@@ -83,6 +83,10 @@ npm run ver     # http://localhost:3000
 
 ## Límites conocidos
 
+- Cada pasada deja programada la siguiente con el workflow **Reloj**, que espera
+  30 minutos. Necesita el entorno `espera` con ese temporizador (Settings >
+  Environments > Wait timer). Para detenerlo todo, desactiva Reloj y Monitor en
+  Actions.
 - GitHub ejecuta los cron "lo mejor que puede": se piden dos pasadas por hora,
   pero en la práctica puede haber varias horas entre una y otra.
 - GitHub Pages en repositorios privados requiere un plan de pago.

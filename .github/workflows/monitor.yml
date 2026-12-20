@@ -117,3 +117,15 @@ jobs:
       - run: gh workflow run monitor.yml -R "$GITHUB_REPOSITORY" -f reintento=true
         env:
           GH_TOKEN: ${{ github.token }}
+
+  # Deja programada la siguiente pasada, aunque esta haya fallado.
+  siguiente:
+    needs: monitor
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run reloj.yml -R "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}

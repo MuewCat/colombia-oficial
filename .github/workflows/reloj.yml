@@ -1,0 +1,36 @@
+name: Reloj
+
+# Lanza el monitor cada media hora sin depender del cron de GitHub, que se
+# retrasa. El monitor lo arranca al terminar y la espera la pone el entorno
+# "espera" (Settings > Environments > Wait timer), sin ocupar una máquina.
+on:
+  workflow_dispatch:
+
+# Solo una espera a la vez: la más reciente sustituye a la anterior.
+concurrency:
+  group: reloj
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  lanzar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: espera
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # Freno: sin la espera, reloj y monitor se llamarían sin parar.
+      - name: Comprobar que hubo espera
+        run: |
+          inicio=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          minutos=$(( ($(date +%s) - $(date -d "$inicio" +%s)) / 60 ))
+          echo "Espera: $minutos min"
+          if [ "$minutos" -lt 10 ]; then
+            echo "::error::El entorno 'espera' no tiene temporizador; se corta el ciclo."
+            exit 1
+          fi
+      - run: gh workflow run monitor.yml -R "$GITHUB_REPOSITORY"
