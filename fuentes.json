@@ -13,7 +13,13 @@
       },
       "tiktok": "presidenciadecolombia"
     },
-    "rss": []
+    "rss": [],
+    "sharepoint": [
+      {
+        "sitio": "https://www.presidencia.gov.co/prensa",
+        "lista": "Paginas"
+      }
+    ]
   },
   {
     "id": "vicepresidencia",
@@ -91,7 +97,13 @@
         "channelId": "UCmUAuIwN7Bg5g-2mO1zeAmg"
       }
     },
-    "rss": []
+    "rss": [],
+    "sharepoint": [
+      {
+        "sitio": "https://www.minjusticia.gov.co/Sala-de-prensa",
+        "lista": "Páginas"
+      }
+    ]
   },
   {
     "id": "mindefensa",
@@ -104,7 +116,12 @@
         "channelId": "UCcw2aiMp3ZNctLwddaM2HOg"
       }
     },
-    "rss": []
+    "rss": [],
+    "oracle": {
+      "api": "https://www.mindefensa.gov.co/sites/web/content/published/api/v1.1",
+      "sitio": "Sitio-Web-Ministerio-Defensa",
+      "articulo": "https://www.mindefensa.gov.co/prensa/noticia-visualizacion/"
+    }
   },
   {
     "id": "minagricultura",
@@ -141,7 +158,13 @@
       },
       "tiktok": "minsaludcol"
     },
-    "rss": []
+    "rss": [],
+    "sharepoint": [
+      {
+        "sitio": "https://www.minsalud.gov.co/Comunicaciones/noticias/{año}",
+        "lista": "Páginas"
+      }
+    ]
   },
   {
     "id": "mintrabajo",
@@ -157,7 +180,14 @@
         "channelId": "UCdbrcV_AzbmOrT8GrJNVbBg"
       }
     },
-    "rss": []
+    "rss": [],
+    "paginas": [
+      {
+        "url": "https://www.mintrabajo.gov.co/web/guest/prensa/comunicados",
+        "enlaces": "^/web/guest/[^/]{40,}$",
+        "zona": "#content .portlet-body"
+      }
+    ]
   },
   {
     "id": "minenergia",
@@ -282,7 +312,13 @@
       }
     },
     "rss": [],
-    "_manual": "Cuenta de X agregada a mano: el sitio no expone sus redes en el HTML."
+    "_manual": "Cuenta de X agregada a mano: el sitio no expone sus redes en el HTML.",
+    "paginas": [
+      {
+        "url": "https://www.mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/",
+        "enlaces": "^/portal/inicio/Sala-de-prensa/Noticias/\\d+:."
+      }
+    ]
   },
   {
     "id": "mintransporte",
@@ -321,7 +357,13 @@
       },
       "tiktok": "minculturas"
     },
-    "rss": []
+    "rss": [],
+    "sharepoint": [
+      {
+        "sitio": "https://www.mincultura.gov.co/noticias",
+        "lista": "Páginas"
+      }
+    ]
   },
   {
     "id": "mindeporte",
@@ -416,7 +458,13 @@
       },
       "tiktok": "funcionpublica"
     },
-    "rss": []
+    "rss": [],
+    "paginas": [
+      {
+        "url": "https://www.funcionpublica.gov.co/todas-las-noticias",
+        "enlaces": "^/-/."
+      }
+    ]
   },
   {
     "id": "prosperidadsocial",
@@ -450,7 +498,13 @@
       },
       "tiktok": "diancolombia"
     },
-    "rss": []
+    "rss": [],
+    "sharepoint": [
+      {
+        "sitio": "https://www.dian.gov.co/Prensa",
+        "lista": "Páginas"
+      }
+    ]
   },
   {
     "id": "senado",
@@ -574,7 +628,14 @@
       },
       "tiktok": "jep_colombia"
     },
-    "rss": []
+    "rss": [],
+    "sharepoint": [
+      {
+        "sitio": "https://www.jep.gov.co/Sala-de-Prensa",
+        "lista": "Páginas",
+        "sinFecha": true
+      }
+    ]
   },
   {
     "id": "fiscalia",
@@ -606,7 +667,13 @@
         "channelId": "UCKeS-MRXwN40EvbMHro1A6g"
       }
     },
-    "rss": []
+    "rss": [],
+    "sharepoint": [
+      {
+        "sitio": "https://www.procuraduria.gov.co",
+        "lista": "Pages"
+      }
+    ]
   },
   {
     "id": "contraloria",
@@ -683,7 +750,13 @@
         "channelId": "UC5SN2eL-saQcL4gzAB-eHUQ"
       }
     },
-    "rss": []
+    "rss": [],
+    "paginas": [
+      {
+        "url": "https://www.cne.gov.co/prensa/comunicados-oficiales",
+        "enlaces": "^/prensa/comunicados-oficiales/."
+      }
+    ]
   },
   {
     "id": "banrep",
@@ -888,7 +961,13 @@
       },
       "tiktok": "inscolombia_"
     },
-    "rss": []
+    "rss": [],
+    "sharepoint": [
+      {
+        "sitio": "https://www.ins.gov.co/Noticias",
+        "lista": "Páginas"
+      }
+    ]
   },
   {
     "id": "icbf",

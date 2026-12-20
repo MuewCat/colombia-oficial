@@ -2,6 +2,8 @@ import { parse } from 'node-html-parser';
 import { fetchText, fetchJson } from './http.js';
 import { parseFeed, stripHtml } from './feed.js';
 import { leerPagina } from './pagina.js';
+import { leerSharepoint } from './sharepoint.js';
+import { leerOracle } from './oracle.js';
 import { config } from './config.js';
 
 async function leerRss(feed) {
@@ -65,7 +67,7 @@ async function leerXApi(feed, { feedEstado, global }) {
   }));
 }
 
-const LECTORES = { rss: leerRss, pagina: leerPagina, telegram: leerTelegram, 'x-api': leerXApi };
+const LECTORES = { rss: leerRss, pagina: leerPagina, sharepoint: leerSharepoint, oracle: leerOracle, telegram: leerTelegram, 'x-api': leerXApi };
 
 /** ctx: { feedEstado, global } para lectores que necesitan recordar algo entre pasadas. */
 export async function leerFeed(feed, ctx) {

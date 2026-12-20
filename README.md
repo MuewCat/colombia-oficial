@@ -45,7 +45,7 @@ extrae sus cuentas oficiales y feeds RSS, y los guarda en `fuentes.json`
 
 | Red | Cómo se lee | Estado |
 |---|---|---|
-| Sitios web (.gov.co) | RSS de la entidad o, si no tiene, su listado de noticias (`paginas` en `fuentes.json`) | Activo |
+| Sitios web (.gov.co) | RSS de la entidad o, si no tiene, su listado de noticias (`paginas`, `sharepoint` u `oracle` en `fuentes.json`) | Activo |
 | YouTube | Feed RSS público del canal | Activo |
 | Telegram | Vista pública `t.me/s/<canal>` | Activo si la entidad tiene canal |
 | X, TikTok | RSSHub, sin cuenta ni contraseña | Activo |

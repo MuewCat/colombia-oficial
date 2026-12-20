@@ -60,6 +60,13 @@ export function limpiarTexto(texto = '', titulo = '') {
     .trim();
 }
 
+/** "Comunicado de prensa No. 150" no dice nada: se usa el comienzo del texto. */
+export function tituloUtil(titulo, texto = '') {
+  if (!/^(comunicado|bolet[ií]n)( de prensa| oficial| a la opini[oó]n p[uú]blica)?[ .]*((no|n[°º])?[ .]*\d+)?[ .]*$/i.test(titulo)) return titulo;
+  const cuerpo = texto.replace(/^[^\d]{3,40}\d{1,2} de \p{L}+ de 20\d\d[^.]{0,30}\.\s*/u, '').trim();
+  return cuerpo.length > 40 ? partirPost(cuerpo).titulo : titulo;
+}
+
 /** Las redes no tienen título: se usa la primera frase y el resto queda como texto. */
 export function partirPost(texto = '', max = 150) {
   const t = texto.trim();

@@ -3,7 +3,7 @@
 import { parse } from 'node-html-parser';
 import { stripHtml } from './feed.js';
 import { fetchText } from './http.js';
-import { partirPost } from './limpieza.js';
+import { partirPost, tituloUtil } from './limpieza.js';
 
 const MAX_POR_PASADA = 10;
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -74,9 +74,8 @@ export function leerArticulo(html, enlace, ahora = Date.now()) {
   for (const n of doc.querySelectorAll('script,style,nav,header,footer')) n.remove();
   const cuerpo = limpio(doc.innerHTML.replace(/></g, '> <'));
   const i = Math.max(0, cuerpo.indexOf(title.slice(0, 40)));
-  const parrafo = doc.querySelectorAll('p').map((p) => limpio(p.innerHTML)).find((p) => p.length > 90 && !/cookies|datos personales|horario de atenci|encuentre de manera/i.test(p));
-  // "COMUNICADO DE PRENSA" no dice nada: mejor el comienzo del texto.
-  if (/^(comunicado|bolet[ií]n)( de prensa| oficial| a la opini[oó]n p[uú]blica)?[ .\d]*$/i.test(title) && parrafo) title = partirPost(parrafo.replace(/^[^\d]{3,40}\d{1,2} de \p{L}+ de 20\d\d[^.]{0,30}\.\s*/u, '')).titulo;
+  const parrafo = doc.querySelectorAll('p').map((p) => limpio(p.innerHTML)).find((p) => p.length > 90 && !/cookies|datos personales|horario de atenci|encuentre de manera|^(carrera|calle|avenida|cra|cll)\.? \d/i.test(p));
+  title = tituloUtil(title, parrafo);
   // Los comunicados empiezan con "Bogotá, 4 de diciembre de 2026": es la fecha más fiable.
   const encabezado = cuerpo.match(/Bogot[áa][^\d\n]{0,25}\d[^.;@()]{5,30}/)?.[0] || '';
   const iso = meta('article:published_time', 'datePublished', 'DC.date') || html.match(/"datePublished"\s*:\s*"([^"]+)"/)?.[1];

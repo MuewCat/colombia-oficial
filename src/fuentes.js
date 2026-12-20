@@ -45,7 +45,8 @@ export function rutaPermitida(entidad, red, url) {
 
 /**
  * Convierte fuentes.json en la lista de feeds a consultar.
- * tipo: 'rss' (URL directa o RSSHub), 'pagina' (listado de noticias sin RSS), 'telegram' (scraping de t.me/s), 'x-api' (API oficial de X).
+ * tipo: 'rss' (URL directa o RSSHub), 'pagina' (listado de noticias sin RSS),
+ * 'sharepoint' y 'oracle' (APIs públicas de lectura de esos gestores), 'telegram' (scraping de t.me/s), 'x-api' (API oficial de X).
  */
 export function construirFeeds() {
   const feeds = [];
@@ -58,6 +59,14 @@ export function construirFeeds() {
     for (const p of ent.paginas || []) {
       add(ent, 'web', 'pagina', p.url, p.url);
       Object.assign(feeds.at(-1), { enlaces: p.enlaces, zona: p.zona });
+    }
+    for (const s of ent.sharepoint || []) {
+      add(ent, 'web', 'sharepoint', s.sitio, s.sitio);
+      Object.assign(feeds.at(-1), { lista: s.lista, sinFecha: s.sinFecha });
+    }
+    if (ent.oracle) {
+      add(ent, 'web', 'oracle', ent.oracle.api, ent.oracle.api);
+      Object.assign(feeds.at(-1), { sitio: ent.oracle.sitio, articulo: ent.oracle.articulo });
     }
     if (c.youtube?.channelId)
       add(ent, 'youtube', 'rss', c.youtube.channelId, `https://www.youtube.com/feeds/videos.xml?channel_id=${c.youtube.channelId}`);

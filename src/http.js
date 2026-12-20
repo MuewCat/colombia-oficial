@@ -1,18 +1,24 @@
+import { pedirCompletandoCadena } from './cadena.js';
+
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
 
 export async function fetchText(url, { timeout = 20000, headers = {} } = {}) {
-  const res = await fetch(url, {
-    headers: { 'User-Agent': UA, 'Accept-Language': 'es-CO,es;q=0.9', ...headers },
-    redirect: 'follow',
-    signal: AbortSignal.timeout(timeout),
-  });
+  const cabeceras = { 'User-Agent': UA, 'Accept-Language': 'es-CO,es;q=0.9', ...headers };
+  let res;
+  try {
+    res = await fetch(url, { headers: cabeceras, redirect: 'follow', signal: AbortSignal.timeout(timeout) });
+  } catch (e) {
+    if (e.cause?.code !== 'UNABLE_TO_VERIFY_LEAF_SIGNATURE') throw e;
+    return pedirCompletandoCadena(url, { headers: cabeceras, timeout });
+  }
   if (!res.ok) throw new Error(`HTTP ${res.status} en ${url}`);
   return { text: await res.text(), url: res.url, contentType: res.headers.get('content-type') || '' };
 }
 
 export async function fetchJson(url, opts = {}) {
   const { text } = await fetchText(url, opts);
+  if (text.trimStart().startsWith('<')) throw new Error('La página no entrega datos a lectores automáticos');
   return JSON.parse(text);
 }
 
